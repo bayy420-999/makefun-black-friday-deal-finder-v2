@@ -1,0 +1,140 @@
+/* The Deal Ledger — base, masthead, page layout, detail page, phone. */
+
+:root {
+  --paper: #faf6ee;
+  --card: #fffdf8;
+  --ink: #1d1a15;
+  --muted: #6b6257;
+  --line: #e3dac8;
+  --red: #c0351f;
+  --red-dark: #9c2a18;
+  --green: #1e6b3a;
+  --green-bg: #e2f2e6;
+  --amber: #8a5a00;
+  --amber-bg: #fdf0d3;
+  --slate: #5b6470;
+  --slate-bg: #e8eaec;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+a { color: var(--red-dark); }
+a:hover { color: var(--red); }
+
+h1, h2, h3 { font-family: var(--serif); }
+
+/* Masthead — dark ink band, cream type, red rule. */
+.masthead {
+  background: var(--ink);
+  color: #f5efe3;
+  border-bottom: 4px solid var(--red);
+}
+.masthead-inner { max-width: 1240px; margin: 0 auto; padding: 16px 20px 13px; }
+.masthead-kicker {
+  margin: 0 0 2px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d8b25c;
+}
+.masthead h1 { margin: 0; font-size: 34px; line-height: 1.05; font-weight: 700; }
+.masthead h1 a { color: #f5efe3; text-decoration: none; }
+.masthead-tag { margin: 6px 0 0; font-size: 15px; color: #d9d2c2; max-width: 720px; }
+.masthead-stats { margin: 9px 0 0; font-size: 13px; color: #cfc7b4; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.masthead-stats strong { color: #fff; font-size: 15px; }
+
+.page { max-width: 1240px; margin: 0 auto; padding: 0 20px 40px; }
+
+.section-head { margin: 14px 0 8px; }
+.section-head h2 { margin: 0; font-size: 24px; line-height: 1.2; }
+.section-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+.results-count { margin: 10px 0 8px; font-size: 14px; color: var(--muted); }
+.results-count strong { color: var(--ink); }
+
+.empty { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line); background: var(--card); }
+
+/* Detail page */
+.crumb { margin: 22px 0 4px; font-size: 14px; }
+.crumb span { color: var(--muted); margin-left: 8px; }
+.detail { max-width: 880px; }
+.detail-head h2 { font-size: 30px; line-height: 1.2; margin: 8px 0 4px; }
+.detail-meta { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+
+.verdict-banner {
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--slate);
+  background: var(--card);
+  padding: 14px 16px;
+  margin: 0 0 18px;
+}
+.verdict-banner.verdict-new-low { border-left-color: var(--green); }
+.verdict-banner.verdict-strong { border-left-color: var(--amber); }
+.verdict-banner p { margin: 8px 0 0; font-size: 15px; }
+.verdict-meaning { color: var(--muted); }
+
+.price-block {
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 18px 20px;
+  margin: 0 0 18px;
+}
+.detail-sale { font-family: var(--serif); font-size: 44px; font-weight: 700; color: var(--red); margin: 0; line-height: 1; }
+.detail-usual { margin: 10px 0 4px; font-size: 16px; }
+.detail-usual s { color: var(--muted); }
+.detail-checked { color: var(--muted); font-size: 14px; margin: 4px 0 14px; }
+.buy-button {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 11px 22px;
+  text-decoration: none;
+  border-radius: 3px;
+}
+.buy-button:hover { background: var(--red-dark); color: #fff; }
+
+.worth-knowing {
+  border: 1px solid #f0d9a8;
+  background: #fdf6e0;
+  padding: 12px 14px;
+  font-size: 14px;
+  margin: 0 0 26px;
+}
+
+.similar h3 { font-size: 21px; margin: 0 0 12px; }
+
+/* Footer colophon */
+.colophon { border-top: 3px solid var(--ink); background: #f1ead9; }
+.colophon-inner { max-width: 1240px; margin: 0 auto; padding: 22px 20px 30px; }
+.colophon h2 { font-size: 18px; margin: 0 0 8px; }
+.colophon p { font-size: 14px; color: #4c463c; max-width: 860px; }
+.colophon-fine { font-size: 12.5px; color: var(--muted); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Phone layout */
+@media (max-width: 700px) {
+  .masthead h1 { font-size: 30px; }
+  .masthead-inner { padding: 16px 16px 14px; }
+  .page { padding: 0 14px 30px; }
+  .section-head h2 { font-size: 20px; }
+  .detail-head h2 { font-size: 24px; }
+  .detail-sale { font-size: 36px; }
+}
